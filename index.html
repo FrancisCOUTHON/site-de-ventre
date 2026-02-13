@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site de vente - Habits, Chaussures, Sacs, Montres</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Ma Boutique</h1>
+    <p>Vêtements • Chaussures • Sacs • Montres • Autres</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Espace client</h2>
+
+      <div id="client-login" class="client-box">
+        <p class="client-note">Connectez-vous comme client pour personnaliser votre espace.</p>
+        <form id="client-form" class="client-form">
+          <label>
+            Votre nom
+            <input type="text" id="client-name" required placeholder="Ex: Fatou" />
+          </label>
+          <button type="submit">Entrer</button>
+        </form>
+      </div>
+
+      <div id="client-panel" class="hidden">
+        <div class="client-status-row">
+          <p id="client-welcome" class="client-status"></p>
+          <button type="button" id="client-logout-btn" class="secondary-btn">Quitter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Espace administrateur</h2>
+
+      <div id="admin-login" class="admin-box">
+        <p class="admin-note">Seul l'administrateur peut ajouter ou supprimer des produits.</p>
+        <form id="admin-form" class="admin-form">
+          <label>
+            Code administrateur
+            <input
+              type="password"
+              id="admin-password"
+              required
+              placeholder="Entrer le code admin"
+              autocomplete="off"
+            />
+          </label>
+          <button type="submit">Se connecter</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" class="hidden">
+        <div class="admin-status-row">
+          <p class="admin-status">Connecté en tant qu'administrateur.</p>
+          <button type="button" id="logout-btn" class="secondary-btn">Se déconnecter</button>
+        </div>
+
+        <h3>Ajouter un produit</h3>
+        <form id="product-form">
+          <div class="grid">
+            <label>
+              Nom du produit
+              <input type="text" id="name" required placeholder="Ex: Sac en cuir" />
+            </label>
+
+            <label>
+              Catégorie
+              <select id="category" required>
+                <option value="Vêtements">Vêtements</option>
+                <option value="Chaussures">Chaussures</option>
+                <option value="Sacs">Sacs</option>
+                <option value="Montres">Montres</option>
+                <option value="Autres">Autres</option>
+              </select>
+            </label>
+
+            <label>
+              Prix (FCFA)
+              <input type="number" id="price" min="0" step="100" required placeholder="Ex: 15000" />
+            </label>
+
+            <label>
+              URL image (optionnel)
+              <input type="url" id="image-url" placeholder="https://..." />
+            </label>
+
+            <label>
+              Ou importer une photo (optionnel)
+              <input type="file" id="image-file" accept="image/*" />
+            </label>
+          </div>
+
+          <button type="submit">Ajouter le produit</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Produits disponibles</h2>
+        <select id="filter-category">
+          <option value="Toutes">Toutes les catégories</option>
+          <option value="Vêtements">Vêtements</option>
+          <option value="Chaussures">Chaussures</option>
+          <option value="Sacs">Sacs</option>
+          <option value="Montres">Montres</option>
+          <option value="Autres">Autres</option>
+        </select>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+  </main>
+
+  <template id="product-template">
+    <article class="card">
+      <img class="card-image" alt="Image du produit" />
+      <div class="card-content">
+        <h3 class="card-title"></h3>
+        <p class="card-category"></p>
+        <p class="card-price"></p>
+        <button class="delete-btn" type="button">Supprimer</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
